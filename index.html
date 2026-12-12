@@ -179,3 +179,15 @@ const fmtDur=h=>{const H=Math.floor(h),M=Math.round((h-H)*60);return H+"h "+(M<1
 function renderStats(){const p=planCalc(),km=S.log.reduce((a,l)=>a+(+l.km||0),0);
 $("#statStrip").innerHTML=[["▲",p.t.name,"the hill you are planning"],["◷",fmtDur(p.total),"start to finish, breaks included"],["▦",p.waterPP+" L","water per person to carry"],["☑",km+" km","logged across "+S.log.length+" finished trek"+(S.log.length===1?"":"s")]]
 .map(x=>'<div class="stat"><b>'+x[1]+'</b><span>'+x[0]+" "+x[2]+"</span></div>").join("")}
+function renderTreks(){const diffs=["All","Easy","Moderate","Hard"];
+$("#diffChips").innerHTML=diffs.map(d=>'<button class="chip'+(S.filter===d?" on":"")+'" data-diff="'+d+'">'+d+"</button>").join("");
+$$("#diffChips .chip").forEach(b=>b.onclick=()=>{S.filter=b.dataset.diff;save();renderTreks()});
+const list=TREKS.filter(t=>S.filter==="All"||t.diff===S.filter);
+$("#trekRail").innerHTML=list.map(t=>'<article class="trek'+(t.name===S.sel?" sel":"")+'" data-trek="'+esc(t.name)+'" tabindex="0" role="button" aria-label="Plan '+esc(t.name)+'"><small>'+esc(t.region)+'</small><h3>'+esc(t.name)+'</h3><span class="diff '+t.diff+'">'+t.diff+'</span><div class="nums"><span>'+t.km+' km</span><span>▲ '+t.gain+' m</span><span>'+esc(t.best)+'</span></div><p>'+esc(t.note)+"</p>"+(t.name===S.sel?'<b style="color:var(--terra)">Selected — plan below</b>':"")+"</article>").join("")||'<p class="muted">No treks at this level.</p>';
+$$("#trekRail .trek").forEach(c=>{const go=()=>{S.sel=c.dataset.trek;save();renderAll();toast(c.dataset.trek+" selected — your day plan is updated")};c.onclick=go;c.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}}})}
+function profileSVG(p){const t=p.t,W=640,H=230,pad=34;
+const shapes=[0,.12,.3,.45,.62,.8,.93,1,.9,.72,.5,.3,.14,0];
+const pts=shapes.map((f,i)=>[pad+(W-2*pad)*i/(shapes.length-1),H-40-(H-90)*f]);
+const line=pts.map(q=>q[0].toFixed(0)+","+q[1].toFixed(0)).join(" ");
+const peak=pts[7];
+return '<svg class="profile" viewBox="0 0 '+W+" "+H+'" role="img" aria-label="Elevation profile for '+esc(t.name)+'"><polygon points="'+pad+","+(H-40)+" "+line+" "+(W-pad)+","+(H-40)+'" fill="#e8a33d33"/><polyline points="'+line+'" fill="none" stroke="#c2542f" stroke-width="3.5" stroke-linejoin="round"/><circle cx="'+peak[0]+'" cy="'+peak[1]+'" r="7" fill="#2b1a12"/><text x="'+peak[0]+'" y="'+(peak[1]-14)+'" text-anchor="middle" font-weight="800" fill="#2b1a12" font-size="15">▲ '+esc(t.name)+" · +"+t.gain+' m</text><text x="'+pad+'" y="'+(H-14)+'" fill="#7a5c48" font-size="13">Start '+esc(S.start)+'</text><text x="'+(W-pad)+'" y="'+(H-14)+'" text-anchor="end" fill="#7a5c48" font-size="13">Back '+fmtTime(p.finishMin)+" · "+t.km+' km</text></svg>'}
