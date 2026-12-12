@@ -77,3 +77,16 @@ footer{margin-top:48px;border-top:1px solid var(--line);padding-top:20px}
 @media(max-width:560px){.pack,.guides{grid-template-columns:1fr}.hero-in{padding:26px}.kv{grid-template-columns:1fr 1fr}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
+<div id="intro" role="button" aria-label="Skip intro"><div class="intro-logo">▲</div><div class="intro-title" id="introTitle"></div><div class="intro-sub">Plan the climb · Beat the dark</div><div class="intro-bar"><i></i></div><div class="intro-sub">Tap to skip</div></div>
+<div id="toast"></div>
+<header class="top"><div class="top-in"><div class="brand">Trail<b>Kit</b></div>
+<nav><a href="#treks">▲ Treks</a><a href="#plan">◷ Day plan</a><a href="#pack">▦ Pack</a><a href="#quiz">✦ Trail sense</a><a href="#log">☑ Summit log</a><a href="#guides">✎ Guides</a></nav></div></header>
+<div class="wrap">
+<header class="hero"><img src="trailkit-hero.webp" alt="A golden-hour trail through the Western Ghats" onerror="this.style.display='none'">
+<div class="hero-in"><span class="pill">South India · Western Ghats</span><h1>Plan the climb. Come back before dark.</h1>
+<p>Most trek trouble is not fitness — it is a late start, too little water, and no turnaround time. Pick your hill, and TrailKit works out the pace, the water, and the hour you must head down.</p></div></header>
+
+<div class="stats" id="statStrip"></div>
+
+<section id="treks"><h2>Pick your hill</h2><p class="sub">Eight well-loved South India treks. Distances and climb are the usual round-trip figures — always confirm the current forest-department rules and permits before you go. Tap a card to plan it.</p>
+<div class="chips" id="diffChips"></div><div class="rail" id="trekRail"></div></section>
