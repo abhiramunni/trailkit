@@ -128,3 +128,17 @@ footer{margin-top:48px;border-top:1px solid var(--line);padding-top:20px}
 
 <footer class="muted">TrailKit is a planning helper, not a guide service. Trail conditions, permits and weather change — check the local forest department, carry a torch, and tell someone your plan before you start. <button class="ghost" id="eraseBtn" style="margin-left:8px">Erase my data</button></footer>
 </div>
+
+<script>
+"use strict";
+const $=s=>document.querySelector(s),$$=s=>Array.from(document.querySelectorAll(s));
+const esc=s=>String(s).replace(/[&<>\"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const TREKS=[
+{name:"Kodachadri",region:"Shivamogga, Karnataka",km:14,gain:900,diff:"Moderate",best:"Oct–Feb",note:"Forest climb to a ridge above the clouds; the sunset here is famous. Forest entry rules apply."},
+{name:"Kudremukh",region:"Chikkamagaluru, Karnataka",km:22,gain:800,diff:"Hard",best:"Oct–Feb",note:"Rolling green shola grasslands to a horse-face peak. Long day — start at dawn, permit needed."},
+{name:"Kumara Parvatha",region:"Pushpagiri, Karnataka",km:28,gain:1600,diff:"Hard",best:"Nov–Feb",note:"One of South India's toughest day treks. Most people split it over two days with a camp."},
+{name:"Savandurga",region:"Near Bengaluru, Karnataka",km:5,gain:450,diff:"Moderate",best:"Year-round, early",note:"Asia's largest monolith, an hour from Bengaluru. Steep rock — grippy shoes, avoid midday heat."},
+{name:"Skandagiri",region:"Chikkaballapur, Karnataka",km:8,gain:600,diff:"Moderate",best:"Oct–Mar",note:"Loved for sunrise above a sea of clouds. Night entry is regulated — book the official slot."},
+{name:"Mullayanagiri",region:"Chikkamagaluru, Karnataka",km:6,gain:500,diff:"Easy",best:"Sep–Mar",note:"Karnataka's highest peak with a temple at the top. Short, steep, and very windy."},
+{name:"Chembra Peak",region:"Wayanad, Kerala",km:7,gain:700,diff:"Moderate",best:"Sep–Mar",note:"Climb to the heart-shaped lake partway up. Entry is capped daily — reach the counter early."},
+{name:"Meesapulimala",region:"Munnar, Kerala",km:8,gain:800,diff:"Moderate",best:"Oct–Mar",note:"Second-highest peak in the Western Ghats, through tea estates and grassland. Permit via KFDC."}];
