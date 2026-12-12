@@ -160,3 +160,22 @@ const GUIDES=[
 ["Monsoon means leeches","June to September, expect leeches on forest trails. Full socks over trousers, leech socks if you have them, and a small antiseptic in the kit. It looks worse than it is."],
 ["Pace the group, not the hero","The slowest walker sets the real pace. Plan with the honest pace in TrailKit, regroup at every fork, and nobody walks alone at the back."],
 ["Leave it cleaner","Carry a small bag for your wrappers — and pick up two that are not yours. The Ghats stay beautiful because trekkers act like guests."]];
+const KEY="trailkit-v1";
+const seed=()=>({sel:"Kodachadri",filter:"All",group:4,pace:"3.5",start:"06:30",packed:["Broken-in trekking shoes","Cap or hat","Head torch or torch","Trail snacks / energy bars"],custom:[],best:null,log:[
+{name:"Savandurga",date:"2026-11-22",km:5,note:"Sunrise above the mist, back by breakfast"},
+{name:"Mullayanagiri",date:"2026-10-18",km:6,note:"Wind nearly took the cap at the temple"}]});
+let S;try{S=JSON.parse(localStorage.getItem(KEY))||seed()}catch(e){S=seed()}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let toastT;const toast=m=>{const t=$("#toast");t.textContent=m;t.style.opacity=1;clearTimeout(toastT);toastT=setTimeout(()=>t.style.opacity=0,2600)};
+const trek=()=>TREKS.find(t=>t.name===S.sel)||TREKS[0];
+function planCalc(){const t=trek(),pace=parseFloat(S.pace);
+const moving=t.km/pace+t.gain/600,total=moving*1.2;
+const sh=parseInt(S.start.slice(0,2),10),sm=parseInt(S.start.slice(3,5),10);
+const finishMin=sh*60+sm+Math.round(total*60);
+const waterPP=Math.ceil(total*0.5*2)/2;
+return{t,moving,total,finishMin,waterPP,waterGroup:waterPP*S.group,late:finishMin>18*60+30}}
+const fmtTime=m=>{m=((m%1440)+1440)%1440;let h=Math.floor(m/60),mm=m%60;const ap=h>=12?"PM":"AM";h=h%12||12;return h+":"+(mm<10?"0":"")+mm+" "+ap};
+const fmtDur=h=>{const H=Math.floor(h),M=Math.round((h-H)*60);return H+"h "+(M<10?"0":"")+M+"m"};
+function renderStats(){const p=planCalc(),km=S.log.reduce((a,l)=>a+(+l.km||0),0);
+$("#statStrip").innerHTML=[["▲",p.t.name,"the hill you are planning"],["◷",fmtDur(p.total),"start to finish, breaks included"],["▦",p.waterPP+" L","water per person to carry"],["☑",km+" km","logged across "+S.log.length+" finished trek"+(S.log.length===1?"":"s")]]
+.map(x=>'<div class="stat"><b>'+x[1]+'</b><span>'+x[0]+" "+x[2]+"</span></div>").join("")}
