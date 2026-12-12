@@ -191,3 +191,21 @@ const pts=shapes.map((f,i)=>[pad+(W-2*pad)*i/(shapes.length-1),H-40-(H-90)*f]);
 const line=pts.map(q=>q[0].toFixed(0)+","+q[1].toFixed(0)).join(" ");
 const peak=pts[7];
 return '<svg class="profile" viewBox="0 0 '+W+" "+H+'" role="img" aria-label="Elevation profile for '+esc(t.name)+'"><polygon points="'+pad+","+(H-40)+" "+line+" "+(W-pad)+","+(H-40)+'" fill="#e8a33d33"/><polyline points="'+line+'" fill="none" stroke="#c2542f" stroke-width="3.5" stroke-linejoin="round"/><circle cx="'+peak[0]+'" cy="'+peak[1]+'" r="7" fill="#2b1a12"/><text x="'+peak[0]+'" y="'+(peak[1]-14)+'" text-anchor="middle" font-weight="800" fill="#2b1a12" font-size="15">▲ '+esc(t.name)+" · +"+t.gain+' m</text><text x="'+pad+'" y="'+(H-14)+'" fill="#7a5c48" font-size="13">Start '+esc(S.start)+'</text><text x="'+(W-pad)+'" y="'+(H-14)+'" text-anchor="end" fill="#7a5c48" font-size="13">Back '+fmtTime(p.finishMin)+" · "+t.km+' km</text></svg>'}
+function renderPlan(){const p=planCalc(),t=p.t;
+$("#planTitle").textContent=t.name+" — "+t.region;
+$("#planMeta").textContent=t.km+" km round trip · "+t.gain+" m of climbing · "+t.diff+" · best "+t.best+". "+t.note;
+$("#groupRange").value=S.group;$("#groupVal").textContent=S.group;
+$("#paceSel").value=S.pace;$("#startTime").value=S.start;
+$("#profileBox").innerHTML=profileSVG(p);
+$("#planNums").innerHTML=[["Moving time",fmtDur(p.moving),"walking + climbing, before breaks"],["Total with breaks",fmtDur(p.total),"adds 20% for rests and photos"],["Back by",fmtTime(p.finishMin),"starting "+fmtTime(parseInt(S.start.slice(0,2),10)*60+parseInt(S.start.slice(3,5),10))],["Water for the group",p.waterGroup+" L",p.waterPP+" L each × "+S.group+" people"]]
+.map(x=>"<div><b>"+x[1]+"</b><span>"+x[0]+" — "+x[2]+"</span></div>").join("");
+const v=$("#verdict");v.className="verdict"+(p.late?" warn":"");
+v.innerHTML=p.late?"<b>Too late.</b> This plan gets you back at "+fmtTime(p.finishMin)+", after dark. Start earlier, pick a shorter hill, or split it over two days — descending tired in the dark is the risk to avoid."
+:"<b>This plan works.</b> Start "+fmtTime(parseInt(S.start.slice(0,2),10)*60+parseInt(S.start.slice(3,5),10))+", summit with time to spare, back by "+fmtTime(p.finishMin)+" in daylight. Set a turnaround time anyway — if you are not at the top by halfway through your daylight, head down."}
+function packItems(){const g=PACK.map(([h,items])=>[h,items.slice()]);g[1][1]=g[1][1].concat(S.custom);return g}
+function renderPack(){const groups=packItems(),all=groups.flatMap(g=>g[1]);
+const done=all.filter(i=>S.packed.includes(i)).length;
+$("#packBar").style.width=(all.length?Math.round(done/all.length*100):0)+"%";
+$("#packSummary").textContent=done+" of "+all.length+" packed"+(done===all.length?" — bag ready. Boots by the door.":" — tick each thing as it goes into the bag.");
+$("#packGrid").innerHTML=groups.map(([h,items])=>'<div class="card"><h3>'+h+'</h3><ul>'+items.map(i=>'<li><label><input type="checkbox" data-pack="'+esc(i)+'"'+(S.packed.includes(i)?" checked":"")+">"+esc(i)+"</label></li>").join("")+"</ul></div>").join("");
+$$("[data-pack]").forEach(c=>c.onchange=()=>{const i=c.dataset.pack;S.packed=c.checked?[...new Set([...S.packed,i])]:S.packed.filter(x=>x!==i);save();renderPack();renderStats()})}
