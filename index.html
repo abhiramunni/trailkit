@@ -240,3 +240,23 @@ $("#logName").value=$("#logKm").value=$("#logNote").value="";save();renderLog();
 $("#copyBtn").onclick=async()=>{const p=planCalc(),t=p.t;
 const text="TrailKit plan — "+t.name+" ("+t.region+")\n"+t.km+" km · +"+t.gain+" m · "+t.diff+" · group of "+S.group+"\nStart "+S.start+" · total "+fmtDur(p.total)+" · back by "+fmtTime(p.finishMin)+"\nWater: "+p.waterPP+" L each, "+p.waterGroup+" L for the group\nPacked: "+S.packed.length+" items ticked\nTell someone this plan before you start.";
 try{await navigator.clipboard.writeText(text);toast("Plan copied — send it to someone before you go")}catch(e){toast("Copy blocked by the browser — your plan is on screen")}};
+let resetArm=false;$("#resetBtn").onclick=()=>{if(!resetArm){resetArm=true;$("#resetBtn").textContent="Tap again to reset the plan";setTimeout(()=>{resetArm=false;$("#resetBtn").textContent="Start over"},3000);return}
+const keep={packed:S.packed,custom:S.custom,best:S.best,log:S.log};S=Object.assign(seed(),keep);save();renderAll();toast("Plan reset to Kodachadri, group of 4")};
+let eraseArm=false;$("#eraseBtn").onclick=()=>{if(!eraseArm){eraseArm=true;$("#eraseBtn").textContent="Tap again to erase everything";setTimeout(()=>{eraseArm=false;$("#eraseBtn").textContent="Erase my data"},3000);return}
+try{localStorage.removeItem(KEY)}catch(e){} S=seed();qi=0;qScore=0;qAnswered=false;save();renderAll();renderQuiz();toast("All TrailKit data erased from this browser")};
+/* intro + coach */
+const seen=(()=>{try{return localStorage.getItem(KEY+"-seen")}catch(e){return null}})();
+$("#introTitle").innerHTML="TrailKit".split("").map((c,i)=>'<span style="animation-delay:'+(i*0.07)+'s">'+c+"</span>").join("");
+let introDone=false;const hideIntro=()=>{if(introDone)return;introDone=true;$("#intro").classList.add("gone");
+try{localStorage.setItem(KEY+"-seen","1")}catch(e){}
+if(!seen)showCoach()};
+$("#intro").onclick=hideIntro;setTimeout(hideIntro,seen?900:2600);
+const COACH=[["Pick your hill","Tap any trek card — the day plan, climb sketch and water maths update instantly."],
+["Be honest about pace","Slow is fine. A plan built on your real pace gets you home in daylight."],
+["Pack, then tell someone","Tick the bag off, copy the plan, and send it to a friend before you start."]];
+let ci=0;function showCoach(){let el=$("#coach");if(!el){el=document.createElement("div");el.id="coach";document.body.appendChild(el)}
+const c=COACH[ci];el.innerHTML="<b>"+c[0]+"</b> <span style='color:#e8c9a0'>("+(ci+1)+" of 3)</span><p>"+c[1]+"</p><div class='row'><button id='coachNext'>"+(ci===2?"Start planning":"Next")+"</button><button class='ghost' id='coachSkip'>Skip tour</button></div>";
+$("#coachNext").onclick=()=>{ci++;if(ci>=3){el.remove()}else showCoach()};
+$("#coachSkip").onclick=()=>el.remove()}
+renderAll();renderQuiz();renderGuides();
+</script></body></html>
