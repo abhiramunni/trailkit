@@ -90,3 +90,19 @@ footer{margin-top:48px;border-top:1px solid var(--line);padding-top:20px}
 
 <section id="treks"><h2>Pick your hill</h2><p class="sub">Eight well-loved South India treks. Distances and climb are the usual round-trip figures — always confirm the current forest-department rules and permits before you go. Tap a card to plan it.</p>
 <div class="chips" id="diffChips"></div><div class="rail" id="trekRail"></div></section>
+
+<section id="plan"><h2>Your day plan</h2><p class="sub">Tell TrailKit who is coming and how fast you honestly walk. It adds climbing time on top of walking time, allows for breaks, and tells you plainly when you will be back — and how much water to carry.</p>
+<div class="split">
+<div class="card"><h3 id="planTitle"></h3><p class="muted" id="planMeta"></p>
+<label for="groupRange">People in the group: <span id="groupVal" class="mono"></span></label>
+<input type="range" id="groupRange" min="1" max="12" step="1">
+<label for="paceSel">Honest walking pace</label>
+<select id="paceSel"><option value="2.5">Slow and steady — 2.5 km/h (first trek, photos, kids)</option><option value="3.5">Steady — 3.5 km/h (regular walkers)</option><option value="4.5">Brisk — 4.5 km/h (fit, few stops)</option></select>
+<label for="startTime">Start walking at</label><input type="time" id="startTime">
+<div class="verdict" id="verdict"></div>
+<div class="row" style="margin-top:16px"><button id="copyBtn">Copy my plan</button><button class="ghost" id="resetBtn">Start over</button></div></div>
+<div class="card"><h3>The climb, drawn</h3><p class="muted">A simple elevation sketch for your trek — out, up to the summit, and back down. The shape is illustrative; the distance and climb are the planning numbers.</p>
+<div id="profileBox"></div><div class="kv" id="planNums"></div></div>
+</div></section>
+
+<div class="band"><img src="trailkit-flatlay.webp" alt="Boots, map and compass laid out before a trek" onerror="this.style.display='none'"><div><h2>Pack the night before.</h2><p>Boots by the door, water filled, torch charged. A calm morning start beats a heroic one — the hill is not going anywhere, but daylight is.</p></div></div>
