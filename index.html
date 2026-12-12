@@ -209,3 +209,21 @@ $("#packBar").style.width=(all.length?Math.round(done/all.length*100):0)+"%";
 $("#packSummary").textContent=done+" of "+all.length+" packed"+(done===all.length?" — bag ready. Boots by the door.":" — tick each thing as it goes into the bag.");
 $("#packGrid").innerHTML=groups.map(([h,items])=>'<div class="card"><h3>'+h+'</h3><ul>'+items.map(i=>'<li><label><input type="checkbox" data-pack="'+esc(i)+'"'+(S.packed.includes(i)?" checked":"")+">"+esc(i)+"</label></li>").join("")+"</ul></div>").join("");
 $$("[data-pack]").forEach(c=>c.onchange=()=>{const i=c.dataset.pack;S.packed=c.checked?[...new Set([...S.packed,i])]:S.packed.filter(x=>x!==i);save();renderPack();renderStats()})}
+let qi=0,qScore=0,qAnswered=false;
+function renderQuiz(){const box=$("#quizCard");
+if(qi>=QUIZ.length){box.innerHTML="<h3>You scored "+qScore+" / "+QUIZ.length+"</h3><p class='muted'>"+(qScore===QUIZ.length?"Trail-ready. The hill still gets the final say — check weather and permits.":qScore>=4?"Solid trail sense. Re-read the ones you missed and you are set.":"Good that you took this before the trek, not after. Read the guides below, then try again.")+"</p><p class='muted'>Best score: "+(S.best===null?"—":S.best+" / "+QUIZ.length)+"</p><button id='quizAgain'>Try again</button>";
+$("#quizAgain").onclick=()=>{qi=0;qScore=0;qAnswered=false;renderQuiz()};return}
+const q=QUIZ[qi];
+box.innerHTML="<p class='muted'>Question "+(qi+1)+" of "+QUIZ.length+" · score "+qScore+"</p><h3 style='font-size:23px;line-height:1.35'>"+esc(q[0])+"</h3>"+q[1].map((o,i)=>"<button class='qopt' data-q='"+i+"'>"+esc(o)+"</button>").join("")+"<div id='qWhy'></div>";
+$$("#quizCard .qopt").forEach(b=>b.onclick=()=>{if(qAnswered)return;qAnswered=true;const pick=+b.dataset.q,right=pick===q[2];
+if(right)qScore++;
+$$("#quizCard .qopt").forEach((x,i)=>{if(i===q[2])x.classList.add("right");else if(i===pick)x.classList.add("wrong");x.disabled=true});
+if(qi===QUIZ.length-1&&(S.best===null||qScore>S.best)){S.best=qScore;save()}
+$("#qWhy").innerHTML="<p class='muted'><b>"+(right?"Right.":"Not quite.")+"</b> "+esc(q[3])+"</p><button id='qNext'>"+(qi===QUIZ.length-1?"See my score":"Next question")+"</button>";
+$("#qNext").onclick=()=>{qi++;qAnswered=false;renderQuiz()}})}
+function renderLog(){const box=$("#logList");
+box.innerHTML=S.log.length?S.log.map((l,i)=>'<div class="logrow"><div><b>'+esc(l.name)+'</b><div class="muted">'+esc(l.date)+" · "+l.km+" km"+(l.note?" · "+esc(l.note):"")+'</div></div><button class="ghost del" data-del="'+i+'">Remove</button></div>').join("")
+:'<p class="muted">No treks logged yet. Your first summit goes here.</p>';
+$$("[data-del]").forEach(b=>b.onclick=()=>{S.log.splice(+b.dataset.del,1);save();renderLog();renderStats();toast("Removed from your log")})}
+function renderGuides(){$("#guideGrid").innerHTML=GUIDES.map(g=>'<div class="card"><h3>'+esc(g[0])+"</h3><p>"+esc(g[1])+"</p></div>").join("")}
+function renderAll(){renderStats();renderTreks();renderPlan();renderPack();renderLog()}
