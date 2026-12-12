@@ -227,3 +227,16 @@ box.innerHTML=S.log.length?S.log.map((l,i)=>'<div class="logrow"><div><b>'+esc(l
 $$("[data-del]").forEach(b=>b.onclick=()=>{S.log.splice(+b.dataset.del,1);save();renderLog();renderStats();toast("Removed from your log")})}
 function renderGuides(){$("#guideGrid").innerHTML=GUIDES.map(g=>'<div class="card"><h3>'+esc(g[0])+"</h3><p>"+esc(g[1])+"</p></div>").join("")}
 function renderAll(){renderStats();renderTreks();renderPlan();renderPack();renderLog()}
+$("#groupRange").oninput=e=>{S.group=+e.target.value;save();renderPlan();renderStats()};
+$("#paceSel").onchange=e=>{S.pace=e.target.value;save();renderPlan();renderStats()};
+$("#startTime").onchange=e=>{if(e.target.value){S.start=e.target.value;save();renderPlan();renderStats()}};
+$("#addItemBtn").onclick=()=>{const v=$("#customItem").value.trim();if(!v){toast("Type an item first");return}
+if(packItems().flatMap(g=>g[1]).includes(v)){toast("That is already on the list");return}
+S.custom.push(v);$("#customItem").value="";save();renderPack();toast(v+" added to Carry")};
+$("#addLogBtn").onclick=()=>{const name=$("#logName").value.trim(),date=$("#logDate").value,km=parseFloat($("#logKm").value);
+if(!name||!date||!(km>0)){toast("Add a name, a date and a distance over 0 km");return}
+S.log.unshift({name,date,km,note:$("#logNote").value.trim()});
+$("#logName").value=$("#logKm").value=$("#logNote").value="";save();renderLog();renderStats();toast(name+" logged — nice work")};
+$("#copyBtn").onclick=async()=>{const p=planCalc(),t=p.t;
+const text="TrailKit plan — "+t.name+" ("+t.region+")\n"+t.km+" km · +"+t.gain+" m · "+t.diff+" · group of "+S.group+"\nStart "+S.start+" · total "+fmtDur(p.total)+" · back by "+fmtTime(p.finishMin)+"\nWater: "+p.waterPP+" L each, "+p.waterGroup+" L for the group\nPacked: "+S.packed.length+" items ticked\nTell someone this plan before you start.";
+try{await navigator.clipboard.writeText(text);toast("Plan copied — send it to someone before you go")}catch(e){toast("Copy blocked by the browser — your plan is on screen")}};
