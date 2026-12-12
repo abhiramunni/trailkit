@@ -106,3 +106,25 @@ footer{margin-top:48px;border-top:1px solid var(--line);padding-top:20px}
 </div></section>
 
 <div class="band"><img src="trailkit-flatlay.webp" alt="Boots, map and compass laid out before a trek" onerror="this.style.display='none'"><div><h2>Pack the night before.</h2><p>Boots by the door, water filled, torch charged. A calm morning start beats a heroic one — the hill is not going anywhere, but daylight is.</p></div></div>
+
+<section id="pack"><h2>Pack checklist</h2><p class="sub">Eighteen things that cover almost every South India day trek. Tick them off as they go into the bag — add your own at the end.</p>
+<div class="bar"><i id="packBar"></i></div><p class="muted" id="packSummary"></p>
+<div class="pack" id="packGrid"></div>
+<div class="card" style="margin-top:16px"><h3>Add your own item</h3><div class="row"><input type="text" id="customItem" placeholder="e.g. Power bank" style="flex:1;min-width:200px"><button id="addItemBtn">Add to Carry</button></div></div></section>
+
+<section id="quiz"><h2>Trail sense — six questions</h2><p class="sub">The small decisions that keep a trek fun. Answer honestly; every answer explains itself.</p>
+<div class="card" id="quizCard"></div></section>
+
+<section id="log"><h2>Summit log</h2><p class="sub">Your finished treks, kept on this device. Log the hill, the date and the distance — watch the kilometres add up.</p>
+<div class="split"><div class="card"><h3>Log a finished trek</h3>
+<label for="logName">Trek name</label><input type="text" id="logName" placeholder="e.g. Kodachadri">
+<label for="logDate">Date</label><input type="date" id="logDate">
+<label for="logKm">Distance (km)</label><input type="number" id="logKm" min="0" step="0.5" placeholder="14">
+<label for="logNote">One-line memory</label><input type="text" id="logNote" placeholder="Clouds below us at the top">
+<div class="row" style="margin-top:16px"><button id="addLogBtn">Add to log</button></div></div>
+<div class="card"><h3>Your hills so far</h3><div id="logList"></div></div></div></section>
+
+<section id="guides"><h2>Guides, in plain words</h2><p class="sub">Six short guides every first-time trekker in the Ghats should read once.</p><div class="guides" id="guideGrid"></div></section>
+
+<footer class="muted">TrailKit is a planning helper, not a guide service. Trail conditions, permits and weather change — check the local forest department, carry a torch, and tell someone your plan before you start. <button class="ghost" id="eraseBtn" style="margin-left:8px">Erase my data</button></footer>
+</div>
