@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TrailKit — Plan a Hill Trek, Come Back Before Dark</title>
+<meta name="description" content="Pick a South India trek, work out your pace, water and turnaround time, pack right, and log the summit. No signup — everything stays in your browser.">
+<link rel="icon" href="favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#faf3e7;--paper2:#f1e2c9;--ink:#2b1a12;--mut:#7a5c48;--bronze:#b07a2e;--amber:#e8a33d;--terra:#c2542f;--card:#fffaf0;--line:#e5d3b8;--good:#6d7a2a;--dark:#211006}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,system-ui,sans-serif;background:var(--paper);color:var(--ink)}
+h1,h2,h3{font-family:Fraunces,serif;margin:0}.mono{font-family:"JetBrains Mono",monospace}
+#intro{position:fixed;inset:0;background:var(--dark);color:#faf3e7;z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;transition:opacity .6s;cursor:pointer}
+#intro.gone{opacity:0;pointer-events:none}.intro-logo{font-size:62px;animation:pop .8s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{transform:scale(.4) rotate(-8deg);opacity:0}}
+.intro-title{font-family:Fraunces,serif;font-size:clamp(38px,8vw,72px);font-weight:800}.intro-title span{display:inline-block;animation:rise .7s both}
+@keyframes rise{from{transform:translateY(26px);opacity:0}}
+.intro-sub{color:#e8c9a0;letter-spacing:.18em;text-transform:uppercase;font-size:12px;text-align:center;padding:0 16px}
+.intro-bar{width:220px;height:5px;background:#4a2c18;border-radius:9px;overflow:hidden}.intro-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--amber),var(--terra));animation:fill 2.4s linear both}
+@keyframes fill{from{width:0}to{width:100%}}
+header.top{position:sticky;top:0;z-index:40;background:#faf3e7ee;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top-in{max-width:1180px;margin:auto;display:flex;align-items:center;gap:22px;padding:14px 22px;flex-wrap:wrap}
+.brand{font-family:Fraunces,serif;font-size:30px;font-weight:800}.brand b{color:var(--terra)}
+nav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}nav a{color:var(--ink);text-decoration:none;font-weight:600;padding:9px 13px;border-radius:99px}nav a:hover{background:#fff;box-shadow:0 4px 16px #b07a2e22}
+.wrap{max-width:1180px;margin:auto;padding:0 22px 70px}
