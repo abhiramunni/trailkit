@@ -1,0 +1,11 @@
+TrailKit — file manifest
+index.html           the whole app (single file)
+trailkit-hero.webp   hero photo (AI-generated)
+trailkit-flatlay.webp pack flat-lay photo (AI-generated)
+favicon.svg          favicon
+README.md            project readme
+LICENSE              MIT
+.nojekyll            GitHub Pages: serve files as-is
+robots.txt           allow all crawlers
+404.html             friendly not-found page
+qa-test.js           headless jsdom QA (50 assertions)
